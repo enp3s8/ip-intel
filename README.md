@@ -50,3 +50,7 @@ cp .env.example .env
 - `TWOIP_TOKEN` — токен 2ip.io
 - `MAXMIND_ACCOUNT_ID`, `MAXMIND_LICENSE_KEY`, `MAXMIND_ENDPOINT` (`geolite` или `paid`) — MaxMind Web Services
 - `MAXMIND_MMDB_PATHS` — пути к локальным `.mmdb` файлам через `:`
+
+## Лицензия
+
+Распространяется под лицензией [GNU GPLv3](LICENSE).

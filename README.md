@@ -1,11 +1,12 @@
 # ip-intel
 
-CLI-утилита на Python, которая параллельно собирает информацию по IP-адресу (или домену) из 4 источников:
+CLI-утилита на Python, которая параллельно собирает информацию по IP-адресу (или домену) из 5 источников:
 
 1. **Shodan** — при наличии `SHODAN_API_KEY` использует полный Shodan Host API (баннеры, сервисы, ISP, ОС, порты, CVE); без ключа автоматически работает через бесплатный **Shodan InternetDB** (порты, hostnames, CPE, теги, CVE).
 2. **ipinfo.io** — геолокация, PTR, ASN/организация, часовой пояс, Anycast (поддерживает опциональный `IPINFO_TOKEN`).
 3. **2ip** — данные `api.2ip.io` (гео, ASN, флаг хостинга) + RIPE-провайдер и подсеть с `api.2ip.me/provider.json` (с фолбэком на `api.2ip.me/geo.json`).
 4. **MaxMind** — поддерживает и **Web Services API** (`geolite.info` / `geoip.maxmind.com`), и локальные базы **`.mmdb`** (`GeoLite2-City.mmdb`, `GeoLite2-Country.mmdb`, `GeoLite2-ASN.mmdb`) через встроенный pure-Python парсер MMDB v2 (без установки `geoip2` / `maxminddb`).
+5. **Scamalytics** — оценка Fraud Score (0–100), уровень риска, флаги дата-центра / VPN / Tor / прокси / Residential Proxy и проверка по внешним блоклистам (Firehol, IPsum, Spamhaus и др.); без ключа работает через публичную страницу `scamalytics.com/ip/<ip>`, а при указании ключа — через официальный Scamalytics API (v3 / legacy).
 
 ## Установка
 
@@ -50,6 +51,7 @@ cp .env.example .env
 - `TWOIP_TOKEN` — токен 2ip.io
 - `MAXMIND_ACCOUNT_ID`, `MAXMIND_LICENSE_KEY`, `MAXMIND_ENDPOINT` (`geolite` или `paid`) — MaxMind Web Services
 - `MAXMIND_MMDB_PATHS` — пути к локальным `.mmdb` файлам через `:`
+- `SCAMALYTICS_API_KEY`, `SCAMALYTICS_USERNAME`, `SCAMALYTICS_API_URL` — Scamalytics API (опционально)
 
 ## Лицензия
 
